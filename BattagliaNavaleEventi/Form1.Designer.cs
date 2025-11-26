@@ -35,6 +35,7 @@
             lbl_Titolo = new Label();
             btn_GiocatoreSingolo = new Button();
             btn_DueGiocatori = new Button();
+            button1 = new Button();
             SuspendLayout();
             // 
             // lbl_bestAttemps
@@ -110,12 +111,12 @@
             // btn_GiocatoreSingolo
             // 
             btn_GiocatoreSingolo.Anchor = AnchorStyles.Top;
-            btn_GiocatoreSingolo.Font = new Font("Sitka Small", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_GiocatoreSingolo.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Bold, GraphicsUnit.Point);
             btn_GiocatoreSingolo.Location = new Point(206, 155);
             btn_GiocatoreSingolo.Name = "btn_GiocatoreSingolo";
             btn_GiocatoreSingolo.Size = new Size(290, 48);
             btn_GiocatoreSingolo.TabIndex = 6;
-            btn_GiocatoreSingolo.Text = "  👤   | Giocatore Singolo ";
+            btn_GiocatoreSingolo.Text = "   👤   | Giocatore Singolo";
             btn_GiocatoreSingolo.TextAlign = ContentAlignment.MiddleLeft;
             btn_GiocatoreSingolo.UseVisualStyleBackColor = true;
             btn_GiocatoreSingolo.Click += btn_GiocatoreSingolo_Click;
@@ -123,7 +124,7 @@
             // btn_DueGiocatori
             // 
             btn_DueGiocatori.Anchor = AnchorStyles.Top;
-            btn_DueGiocatori.Font = new Font("Sitka Small", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_DueGiocatori.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Bold, GraphicsUnit.Point);
             btn_DueGiocatori.Location = new Point(209, 234);
             btn_DueGiocatori.Name = "btn_DueGiocatori";
             btn_DueGiocatori.Size = new Size(290, 48);
@@ -133,11 +134,25 @@
             btn_DueGiocatori.UseVisualStyleBackColor = true;
             btn_DueGiocatori.Click += btn_DueGiocatori_Click;
             // 
+            // button1
+            // 
+            button1.Anchor = AnchorStyles.Top;
+            button1.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Bold, GraphicsUnit.Point);
+            button1.Location = new Point(206, 308);
+            button1.Name = "button1";
+            button1.Size = new Size(290, 48);
+            button1.TabIndex = 8;
+            button1.Text = "👤💻 | Versus Bot";
+            button1.TextAlign = ContentAlignment.MiddleLeft;
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(708, 468);
+            Controls.Add(button1);
             Controls.Add(btn_DueGiocatori);
             Controls.Add(btn_GiocatoreSingolo);
             Controls.Add(lbl_Titolo);
@@ -156,5 +171,6 @@
         private Label lbl_Titolo;
         private Button btn_GiocatoreSingolo;
         private Button btn_DueGiocatori;
+        private Button button1;
     }
 }

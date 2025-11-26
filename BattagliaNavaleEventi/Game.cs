@@ -32,12 +32,23 @@ namespace BattagliaNavaleEventi
         int numAttemps2 = 0;
         int CurrentPlayer = 0;
 
-        event EventHandler<ColpitoEventArgs> EventoAttacco = null;
+        bool SecondIsBot;
+        Point puntamentoIdx1;
+        Point puntamentoIdx2;
+        bool? puntamentoVerticale; //null = non lo si sa ancora
+        bool puntamentoAttivo = false;
+        bool direzioneEstensionePositiva;
+        int QuantoAvanatoInDirezionePositiva;
+        int QuantoAvanatoInDirezioneNegativa;
 
-        public Game(bool multiplayer)
+        event EventHandler<ColpitoEventArgs> EventoAttacco = null;
+        event EventHandler<ColpitoEventArgs> EventoPuntamento = null;
+
+        public Game(bool multiplayer, bool bot)
         {
             InitializeComponent();
             multiplayerMode = multiplayer;
+            SecondIsBot = bot;
 
             GenerateGrid(tbl_grid, 0);
             if (multiplayer)
@@ -150,11 +161,32 @@ namespace BattagliaNavaleEventi
             else
             {
                 HandleAttackClick(playerIdx, x, y);
+
+                if (SecondIsBot)
+                {
+                    Thread.Sleep(100);
+                    if (!puntamentoAttivo)
+                        HandleAttackClick(playerIdx, random.Next(0, 11), random.Next(0, 11), true);
+                    else
+                    {
+                        if (puntamentoVerticale == null)
+                        {
+                            int xNext = puntamentoIdx1.X + 1;
+                            if (xNext == 10)
+                                xNext = 8;
+                            HandleAttackClick(playerIdx, xNext, puntamentoIdx1.Y, true);
+                        }
+                        else
+                        {
+                            
+                        }
+                    }
+                }
             }
 
         }
 
-        private void HandleAttackClick(int playerIdx, int x, int y)
+        private void HandleAttackClick(int playerIdx, int x, int y, bool bot=false)
         {
             if (CurrentPlayer == 0) numAttemps1++; else numAttemps2++;
             updateAtteps();
@@ -163,21 +195,35 @@ namespace BattagliaNavaleEventi
 
             EventoAttacco?.Invoke(this, new ColpitoEventArgs(colpito, new Point(x, y)));    
 
-
             if (colpito) //nave
             {
-
                 GridPlayer[playerIdx][y, x] = -2;
                 Ship curShip = ShipsPlayer[playerIdx][y, x];
+
+                //per il punatmento:
+                if (!puntamentoAttivo)
+                    EventoPuntamento += Puntamento;
+                else if (puntamentoVerticale == null) //deve capire se verticale o orizzontale
+                {
+                    puntamentoVerticale = false; //perchè all'inziio prova a destra
+                }
+
                 if (curShip.removeTile())
                 {
                     ShowColors(playerIdx);
                     updateShipsSunk(playerIdx == 0 ? ++shipsSunk1 : ++shipsSunk2);
+                    //interrompi puntamento
                 }
+
             }
             else if (GridPlayer[playerIdx][y, x] == 0)
             {
                 GridPlayer[playerIdx][y, x] = -1;
+
+                if (puntamentoAttivo && puntamentoVerticale == null) //deve capire se verticale o orizzontale
+                {
+                    puntamentoVerticale = true; //perchè all'inziio prova a destra
+                }
             }
 
             ShowColors(playerIdx);
@@ -190,6 +236,14 @@ namespace BattagliaNavaleEventi
                 SetGridEnabledPlaying(1 - CurrentPlayer, false);
             }
 
+        }
+
+        public void Puntamento(object sender, ColpitoEventArgs ea)
+        {
+            puntamentoAttivo = true;
+            puntamentoIdx1 = ea.coord;
+            puntamentoVerticale = null;
+            direzioneEstensionePositiva = true;
         }
 
         private Color GetColor(int v, bool? sunk)
@@ -238,6 +292,9 @@ namespace BattagliaNavaleEventi
 
         private void SetGridEnabledPlaying(int playerIdx, bool enabled)
         {
+            if (playerIdx == 1 && SecondIsBot)
+                return;
+
             foreach (Button b in ButtonsPlayer[playerIdx])
             {
                 b.Enabled = enabled;
